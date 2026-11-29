@@ -1,7 +1,6 @@
 {
  "note": "Styles whose photos don't load (blank) or couldn't be checked, since when, and which were sent to the review inbox (tools/photos/guard.py).",
  "blank": {
-  "MUYA-ONNO-BRN": "2026-11-28",
   "CAP-2352-BRN": "2026-11-28",
   "CAP-2351-BLK": "2026-11-28",
   "027-BGE": "2026-11-28"
@@ -13,8 +12,15 @@
   "20610-BLK": "2026-11-28"
  },
  "reported": {
-  "blank": [],
+  "blank": [
+   "027-BGE",
+   "CAP-2351-BLK",
+   "CAP-2352-BRN"
+  ],
   "unchecked": [
+   "20610-BLK",
+   "CAP-26670-BRN",
+   "CAP-521-BLK",
    "DF-D8939AXWT34"
   ]
  }
