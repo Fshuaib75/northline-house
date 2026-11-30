@@ -1,26 +1,18 @@
 {
  "note": "Styles whose photos don't load (blank) or couldn't be checked, since when, and which were sent to the review inbox (tools/photos/guard.py).",
  "blank": {
-  "CAP-2352-BRN": "2026-11-28",
-  "CAP-2351-BLK": "2026-11-28",
-  "027-BGE": "2026-11-28"
+  "SLZ-SA22SK010-200": "2026-11-30",
+  "S607-BLK": "2026-11-30",
+  "MUYA-ONNO-BRN": "2026-11-30",
+  "SLZ-SA22SK010-500": "2026-11-30",
+  "S650-L024": "2026-11-30"
  },
  "unchecked": {
-  "DF-D8939AXWT34": "2026-10-25",
-  "CAP-521-BLK": "2026-11-28",
-  "CAP-26670-BRN": "2026-11-28",
-  "20610-BLK": "2026-11-28"
+  "DF-D8939AXWT34": "2026-10-25"
  },
  "reported": {
-  "blank": [
-   "027-BGE",
-   "CAP-2351-BLK",
-   "CAP-2352-BRN"
-  ],
+  "blank": [],
   "unchecked": [
-   "20610-BLK",
-   "CAP-26670-BRN",
-   "CAP-521-BLK",
    "DF-D8939AXWT34"
   ]
  }
