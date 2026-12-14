@@ -1,6 +1,10 @@
 {
  "note": "Styles whose photos don't load (blank) or couldn't be checked, since when, and which were sent to the review inbox (tools/photos/guard.py).",
- "blank": {},
+ "blank": {
+  "CAP-771Y-BRN": "2026-12-14",
+  "605-BRN": "2026-12-14",
+  "CAP-8161280491582-36D4B9E2": "2026-12-14"
+ },
  "unchecked": {
   "DF-D8939AXWT34": "2026-10-25"
  },
