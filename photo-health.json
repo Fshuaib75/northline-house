@@ -9,7 +9,11 @@
   "DF-D8939AXWT34": "2026-10-25"
  },
  "reported": {
-  "blank": [],
+  "blank": [
+   "605-BRN",
+   "CAP-771Y-BRN",
+   "CAP-8161280491582-36D4B9E2"
+  ],
   "unchecked": [
    "DF-D8939AXWT34"
   ]
