@@ -4,7 +4,7 @@ Newest entry first. Rules and format are in `AGENTS.md`.
 
 ## 2026-12-22: Codex, codex/size-above-button
 
-Did: [Keep size choices above the phone purchase button](https://github.com/Fshuaib75/northline-house/compare/main...codex/size-above-button). Updated shop/index.html and tools/tests/test_size_button.mjs. Phone gallery reserves space for wrapped details, sizes and the sticky action. Desktop keeps the quantity control in the bar.
+Did: [Keep size choices above the phone purchase button](https://github.com/Fshuaib75/northline-house/pull/81). Updated shop/index.html and tools/tests/test_size_button.mjs. Phone gallery reserves space for wrapped details, sizes and the sticky action. Desktop keeps the quantity control in the bar.
 Next: Owner reviews and publishes first. Publish date pending. Record the live date here for view/<ref>, add/<ref> and order/sent comparisons.
 Watch out: Preserve the live NL-PHOTO-RULES block and all live data when publishing.
 
