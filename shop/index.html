@@ -249,7 +249,12 @@ s.was{color:var(--muted);font-weight:400;text-decoration-thickness:1px;margin-ri
 .sg tr.hit td{background:#E9F3FB;color:var(--sky-ink);font-weight:700}
 .sg ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}
 .sg .src{font-size:12px;color:var(--muted);margin:0}
-.sg .res{font-weight:700;font-size:16px;color:var(--sky-ink);min-height:1.4em}
+.sg .res:not(:empty){font-weight:600;font-size:16px;color:var(--bg);background:var(--ink);padding:14px 16px;border-radius:4px}
+.nextSteps{margin-top:22px;font-size:14px}
+.nextSteps h3{font:500 19px var(--display);margin:0}
+.nextSteps ol{padding-left:20px;margin:10px 0}
+.nextSteps li+li{margin-top:6px}
+#send{letter-spacing:normal;font-size:15px;padding-inline:8px}
 .sg .find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
 .sg .find .secondary{padding-bottom:12px}
 
@@ -580,7 +585,7 @@ details.more>summary em{color:var(--ink);font-weight:600}
       <div class="pr" id="pdPrice"></div><p class="note">Prices include shipping from Türkiye to Nigeria. Delivery from our pickup point in Abuja to your address is paid by you on delivery.</p>
       <p class="desc" id="pdDesc"></p>
       <div id="pdColours"><div class="lab">Colour <span class="val" id="pdColour"></span></div><div class="sws" id="pdSw" style="margin-top:10px"></div></div>
-      <div id="pdSizes"><div class="lab">Size <button id="pdSG">Size guide</button></div><div class="sizes" id="pdSz" style="margin-top:10px"></div><p class="szn" id="pdSzn">Not sure of your size? Add your foot length or a note when you order and we check it with you before you pay. Sizes can’t be exchanged.</p><p class="few" id="pdFew" hidden style="margin:8px 0 0">Only a few sizes left in this colour.</p><a class="secondary" id="pdNotify" target="_blank" rel="noopener" hidden>Your size sold out? Tell me when it’s back</a></div>
+      <div id="pdSizes"><div class="lab">Size <button id="pdSG">Find my size</button></div><div class="sizes" id="pdSz" style="margin-top:10px"></div><p class="szn" id="pdSzn">Not sure of your size? Use the size guide or ask us on WhatsApp and we check it with you before you pay. Sizes can’t be exchanged.</p><p class="few" id="pdFew" hidden style="margin:8px 0 0">Only a few sizes left in this colour.</p><a class="secondary" id="pdNotify" target="_blank" rel="noopener" hidden>Your size sold out? Tell me when it’s back</a></div>
       <div class="buy">
         <div class="perr" id="pdErr" hidden></div>
         <div class="buyrow"><div class="qty"><button id="qMinus" aria-label="One less">−</button><span id="qN">1</span><button id="qPlus" aria-label="One more">+</button></div><button class="primary" id="pdAdd">Add to bag</button></div>
@@ -627,18 +632,24 @@ details.more>summary em{color:var(--ink);font-weight:600}
       <div id="bagForm">
         <div class="tot"><span>Total</span><span id="total"></span></div><p class="hint">Prices include shipping from Türkiye to Nigeria. Delivery from our pickup point in Abuja to your address is paid by you on delivery.</p>
         <div class="form" style="margin-top:18px">
-          <label class="f" for="cName">Your name<input id="cName" autocomplete="name"></label>
-          <label class="f" for="cPhone">Phone number<input id="cPhone" inputmode="tel" autocomplete="tel"></label>
-          <label class="f" for="cAddr">Delivery address and city<textarea id="cAddr" autocomplete="street-address"></textarea></label>
-          <label class="f" for="cFoot" id="cFootL">Foot length in cm (optional, helps us check the size)<input id="cFoot" inputmode="decimal" placeholder="e.g. 24.5"></label>
-          <label class="f" for="cNote">Note (optional)<input id="cNote"></label>
+          <label class="f" for="cName">Your name<input id="cName" autocomplete="name" required></label>
+          <label class="f" for="cCity">Delivery city<input id="cCity" autocomplete="address-level2" required></label>
         </div>
+        <section class="nextSteps">
+          <h3>What happens next</h3>
+          <ol>
+            <li>Your order opens in WhatsApp. Press send.</li>
+            <li>We confirm stock, size and delivery, and ask for your address.</li>
+            <li>You pay by bank transfer. Delivery takes up to 14 days.</li>
+          </ol>
+        </section>
       </div>
     </div>
     <div class="df" id="bagFoot" style="display:grid;gap:10px">
-      <div class="err" id="err" hidden></div>
-      <a class="primary wa" id="send" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Place order</a>
-      <p class="hint">We confirm your size and delivery with you personally before you pay. You pay by bank transfer after we confirm. Sizes can’t be exchanged. Your order opens in WhatsApp, ready to send. If it doesn’t, <button class="secondary" id="copyOrder" style="font-size:12.5px">copy the order</button> and send it to <span id="waShow"></span>.</p>
+      <div class="err" id="err" role="alert" hidden></div>
+      <a class="primary wa" id="send" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Send my order on WhatsApp</a>
+      <p class="hint">Nothing to pay now · No size exchanges</p>
+      <p class="hint">If WhatsApp doesn’t open, <button class="secondary" id="copyOrder" style="font-size:12.5px">copy the order</button> and send it to <span id="waShow"></span>.</p>
       <textarea id="orderText" hidden readonly aria-label="Order text"></textarea>
     </div>
   </div>
@@ -650,11 +661,11 @@ details.more>summary em{color:var(--ink);font-weight:600}
     <div class="dh"><h2 id="sgTitle">Size guide</h2><button class="x" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="db">
       <ol id="sgHow"></ol>
-      <div class="find"><label class="f" for="sgIn"><span id="sgInLabel">Foot length (cm)</span><input id="sgIn" inputmode="decimal" placeholder="e.g. 24.5"></label><button class="secondary" id="sgUse" hidden>Choose this size</button></div>
+      <div class="find"><label class="f" for="sgIn"><span id="sgInLabel">Foot length (cm)</span><input id="sgIn" inputmode="decimal" placeholder="e.g. 24.5"></label><button class="secondary" id="sgUse" hidden>Use size</button></div>
       <div class="res" id="sgRes" aria-live="polite"></div>
       <table><thead id="sgHead"></thead><tbody id="sgBody"></tbody></table>
       <p class="src" id="sgSrc"></p>
-      <p class="hint">Sizes can’t be exchanged. If you’re unsure, put your foot length on the order and we’ll double-check before you pay.</p>
+      <p class="hint">Sizes can’t be exchanged. If you’re unsure, ask us on WhatsApp and we’ll double-check before you pay.</p>
     </div>
   </div>
 </div>
@@ -1151,7 +1162,7 @@ function drawRec(g){ const i=g.items[0], sec=secOf(i);
   $("pdRec").innerHTML=top.map(h=>{ const x=h.items.find(y=>!soldOut(y))||h.items[0], im=imgTag(photoChain(x.img,x.imgs||[],x.full),`alt="${esc(x.model)}" loading="lazy"`,"card");
     return `<button class="rec" type="button" data-ref="${esc(x.ref)}"><div class="ph">${im}</div><span class="b">${esc(x.brand)}</span><span class="m">${esc(x.model)}</span><span class="p">${priceHtml(x)}</span></button>`; }).join(""); }
 $("pdRec").addEventListener("click",e=>{ const b=e.target.closest(".rec"); if(!b) return; const g=BYREF.get(b.dataset.ref); if(!g) return; const x=g.items.find(y=>y.ref===b.dataset.ref)||g.items[0];
-  PD.items=g.items; PD.i=x; PD.size=null; PD.qty=1; drawPD(true); $("pd").querySelector(".pdin").scrollTop=0;
+  PD.items=g.items; PD.i=x; PD.size=null; PD.qty=1; PD.foot=null; drawPD(true); $("pd").querySelector(".pdin").scrollTop=0;
   try{ history.replaceState(history.state,"",urlFor({i:x.ref})); }catch(_){} track("rec/"+x.ref, x.brand+" "+x.model); });
 starPicker($("rvStars"),rvUpd); ["rvText","rvName","rvCity","rvSize"].forEach(id=>$(id).addEventListener("input",rvUpd));
 $("rvOpen").onclick=()=>{ $("rvForm").hidden=!$("rvForm").hidden; if(!$("rvForm").hidden) $("rvText").focus(); };
@@ -1169,7 +1180,7 @@ drawFb();
 // ---------- product sheet ----------
 const PD={items:null,i:null,size:null,qty:1};
 function openPD(ref, noPush){ const g=BYREF.get(ref); if(!g) return; const i=g.items.find(x=>x.ref===ref)||g.items[0];
-  PD.items=g.items; PD.i=i; PD.size=(S.size&&sizesOf(i).includes(S.size)&&inStock(i,S.size))?S.size:null; PD.qty=1; drawPD(true);
+  PD.items=g.items; PD.i=i; PD.size=(S.size&&sizesOf(i).includes(S.size)&&inStock(i,S.size))?S.size:null; PD.qty=1; PD.foot=null; drawPD(true);
   openOv("pd", urlFor({i:i.ref}), noPush);
   $("pd").querySelector(".pdin").scrollTop=0; track("view/"+i.ref, i.brand+" "+i.model+" · "+(i.colour||"")); }
 function pdPhotos(i){ const l=(i.imgs&&i.imgs.length)?i.imgs:[i.full||i.img]; return l.filter(Boolean); }
@@ -1207,7 +1218,8 @@ $("pdSG").onclick=()=>{ openSG(PD.i); track("sizeguide/"+PD.i.ref, PD.i.model); 
 $("pdNotify").addEventListener("click",()=>track("notify/"+PD.i.ref, PD.i.brand+" "+PD.i.model+" · "+(PD.i.colour||"")+(S.size?" · "+S.size:"")));
 $("pdAdd").onclick=()=>{ const i=PD.i; if(soldOut(i)) return;
   if(!PD.size){ $("pdErr").textContent="Choose your size first. Not sure? Open the size guide."; $("pdErr").hidden=false; $("pdSz").scrollIntoView({block:"center",behavior:"smooth"}); return; }
-  const ex=cart.find(c=>c.ref===i.ref&&c.size===PD.size); if(ex) ex.qty+=PD.qty; else cart.push({ref:i.ref,model:i.model,colour:i.colour,price:i.price,was:i.was,comm:i.comm,g:i.g,img:i.img,size:PD.size,qty:PD.qty});
+  const foot=PD.foot;
+  const ex=cart.find(c=>c.ref===i.ref&&c.size===PD.size&&(c.foot??null)===foot); if(ex) ex.qty+=PD.qty; else cart.push({ref:i.ref,model:i.model,colour:i.colour,price:i.price,was:i.was,comm:i.comm,g:i.g,img:i.img,size:PD.size,qty:PD.qty,foot});
   store.set("nl-shop-cart",cart); bagUI(); track("add/"+i.ref, i.brand+" "+i.model+" · "+(i.colour||""));
   toast(`Added to bag: ${i.model}${PD.size!=="One size"?", size "+PD.size:""}`); closeOv(); };
 
@@ -1217,12 +1229,11 @@ function bagUI(){ const n=cart.reduce((s,c)=>s+c.qty,0), total=cart.reduce((s,c)
   $("obarCount").textContent=`View bag · ${n} item${n===1?"":"s"}`; $("obarTotal").textContent=N(total); }
 function drawBag(){
   $("lines").innerHTML = cart.length ? cart.map((c,n)=>`<div class="line"><div class="t">${c.img?imgTag(photoChain(c.img), 'alt=""'):""}</div>
-    <div><b>${esc(c.model)}</b><small>${esc(c.colour||"")}${c.size&&c.size!=="One size"?" · size "+esc(c.size):""}</small><small>${N(c.price)} each</small>
+    <div><b>${esc(c.model)}</b><small>${esc(c.colour||"")}${c.size&&c.size!=="One size"?" · size "+esc(c.size):""}${c.foot?" · Foot length: "+esc(c.foot)+" cm":""}</small><small>${N(c.price)} each</small>
       <div class="qty"><button data-n="${n}" data-d="-1" aria-label="One less">−</button><span>${c.qty}</span><button data-n="${n}" data-d="1" aria-label="One more">+</button></div></div>
     <div><div class="lp">${N(c.price*c.qty)}</div><button class="rm" data-rm="${n}">Remove</button></div></div>`).join("") : `<div class="emptybag">Your bag is empty.</div>`;
   $("bagForm").hidden=!cart.length; $("bagFoot").hidden=!cart.length;
   $("total").textContent=N(cart.reduce((s,c)=>s+c.price*c.qty,0));
-  $("cFootL").hidden=!cart.some(c=>c.g==="W"||c.g==="M");
 }
 $("bagBtn").onclick=()=>{ drawBag(); openOv("bag"); };
 $("obar").onclick=()=>{ drawBag(); openOv("bag"); };
@@ -1261,15 +1272,15 @@ async function currentCart(){
  return validateCart();
 }
 function orderText(){
-  const lines=cart.map((c,n)=>`${n+1}. ${c.model} · ${c.colour||"—"}${c.size&&c.size!=="One size"?" · size "+c.size:""} · x${c.qty} · ${N(c.price*c.qty)} [${c.ref}]`);
-  return ["NORTHLINE ORDER (shop)", `Agent: ${REF.code||"DIRECT"}`, "", `Customer: ${$("cName").value.trim()}`, `Phone: ${$("cPhone").value.trim()}`, `Delivery: ${$("cAddr").value.trim()}`, $("cFoot").value.trim()?`Foot length: ${$("cFoot").value.trim()} cm`:"", $("cNote").value.trim()?`Note: ${$("cNote").value.trim()}`:"", "", ...lines, "", `Total: ${N(cart.reduce((s,c)=>s+c.price*c.qty,0))} (${((n)=>n+" item"+(n===1?"":"s"))(cart.reduce((s,c)=>s+c.qty,0))})`, ...(()=>{ const sv=cart.reduce((s,c)=>s+(c.was?(c.was-c.price)*c.qty:0),0); return sv?[`${SALE.name} prices: you save ${N(sv)}`]:[]; })(), "Delivery from Abuja: paid on delivery", "", "Seen: delivery up to 14 days · bank transfer · no size exchanges"].filter((x,i,a)=>!(x===""&&a[i-1]==="")).join("\n");
+  const lines=cart.map((c,n)=>`${n+1}. ${c.model} · ${c.colour||"—"}${c.size&&c.size!=="One size"?" · size "+c.size:""}${c.foot?" · Foot length: "+c.foot+" cm":""} · x${c.qty} · ${N(c.price*c.qty)} [${c.ref}]`);
+  return ["NORTHLINE ORDER (shop)", `Agent: ${REF.code||"DIRECT"}`, `Customer: ${$("cName").value.trim()}`, `City: ${$("cCity").value.trim()}`, ...lines, `Total: ${N(cart.reduce((s,c)=>s+c.price*c.qty,0))} (${((n)=>n+" item"+(n===1?"":"s"))(cart.reduce((s,c)=>s+c.qty,0))})`, ...(()=>{ const sv=cart.reduce((s,c)=>s+(c.was?(c.was-c.price)*c.qty:0),0); return sv?[`${SALE.name} prices: you save ${N(sv)}`]:[]; })(), "Delivery from Abuja: paid on delivery", "Seen: delivery up to 14 days · bank transfer · no size exchanges"].filter(Boolean).join("\n");
 }
 function check(){
-  const miss=[]; if(!$("cName").value.trim()) miss.push("your name"); if(!$("cPhone").value.trim()) miss.push("your phone number"); if(!$("cAddr").value.trim()) miss.push("delivery address");
-  $("err").hidden=!miss.length; $("err").textContent=miss.length?"Add "+miss.join(", ")+".":""; return !miss.length;
+  const miss=[]; if(!$("cName").value.trim()) miss.push("your name"); if(!$("cCity").value.trim()) miss.push("your delivery city");
+  $("err").hidden=!miss.length; $("err").textContent=miss.length?"Add "+miss.join(" and ")+".":""; return !miss.length;
 }
-$("send").addEventListener("click",async e=>{ e.preventDefault(); if(!PRICE_READY||!await currentCart()||!cart.length||!check()){ e.preventDefault(); return; } location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(orderText()); track("order/sent", cart.reduce((s,c)=>s+c.qty,0)+" items"); });
-$("copyOrder").onclick=async()=>{ if(!PRICE_READY||!await currentCart()||!cart.length) return; copy(orderText(), $("orderText")); };
+$("send").addEventListener("click",async e=>{ e.preventDefault(); if(!check()||!PRICE_READY||!await currentCart()||!cart.length){ e.preventDefault(); return; } location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(orderText()); track("order/sent", cart.reduce((s,c)=>s+c.qty,0)+" items"); });
+$("copyOrder").onclick=async()=>{ if(!check()||!PRICE_READY||!await currentCart()||!cart.length) return; copy(orderText(), $("orderText")); };
 
 // who referred this customer: ?a=CODE in the link, remembered for 60 days on this phone
 const REF = (()=>{ const q=new URLSearchParams(location.search), a=(q.get("a")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,24);
@@ -1308,16 +1319,18 @@ function openSG(i, noPush){ SG.i=i; SG.pick=null; const baby=i.g==="B", c=sgChar
     : "<li>Stand on a sheet of paper with your heel against a wall.</li><li>Mark the tip of your longest toe and measure from the wall to the mark, in cm.</li><li>Measure both feet and use the longer one. If you’re between two sizes, take the bigger one.</li>";
   $("sgInLabel").textContent = baby ? "Baby’s height (cm)" : "Foot length (cm)";
   $("sgHead").innerHTML = baby ? "<tr><th>Size</th><th>Height</th></tr>" : "<tr><th>EU size</th><th>Foot length</th></tr>";
-  $("sgBody").innerHTML = c.rows.map(r=>`<tr data-s="${esc(r[0])}"><td>${esc(r[0])}</td><td>${baby?r[1]+"–"+r[2]+" cm":String(r[1]).replace(".",",")+" cm"}</td></tr>`).join("");
-  $("sgSrc").textContent=c.src; $("sgIn").value=$("cFoot").value&&!baby?$("cFoot").value:""; sgFind(); openOv("sgSheet",null,noPush); }
-function sgFind(){ const i=SG.i, baby=i.g==="B", c=sgChart(i), v=parseFloat(($("sgIn").value||"").replace(",","."));
+  $("sgBody").innerHTML = c.rows.map(r=>`<tr data-s="${esc(r[0])}"><td>${esc(r[0])}</td><td>${baby?r[1]+"–"+r[2]+" cm":String(r[1])+" cm"}</td></tr>`).join("");
+  $("sgSrc").textContent=c.src; $("sgIn").value=baby?"":PD.foot||""; sgFind(); openOv("sgSheet",null,noPush); }
+function sgFind(){ const i=SG.i, baby=i.g==="B", c=sgChart(i), v=Number(($("sgIn").value||"").replace(",","."));
   let hit=null; if(v>0){ hit = baby ? (c.rows.find(r=>v<r[2])||null) : (c.rows.find(r=>r[1]>=v)||null); }
+  if(!baby) PD.foot=Number.isFinite(v)&&v>0 ? String(v) : null;
   SG.pick=hit?hit[0]:null;
   document.querySelectorAll("#sgBody tr").forEach(tr=>tr.classList.toggle("hit",!!hit&&tr.dataset.s===hit[0]));
-  $("sgRes").textContent = !(v>0) ? "" : hit ? `Your size: ${hit[0]}` : (baby ? "Taller than this chart: message Northline for the right size." : "Longer than this style’s sizes: message Northline before ordering.");
-  $("sgUse").hidden = !(hit && sizesOf(i).includes(hit[0])); }
+  $("sgRes").textContent = !(v>0) ? "" : hit ? `Your size looks like ${hit[0]}` : (baby ? "Taller than this chart: message Northline for the right size." : "Longer than this style’s sizes: message Northline before ordering.");
+  $("sgUse").hidden = !(hit && sizesOf(i).includes(hit[0]) && inStock(i,hit[0]));
+  if(hit) $("sgUse").textContent="Use size "+hit[0]; }
 $("sgIn").addEventListener("input",sgFind);
-$("sgUse").onclick=()=>{ PD.size=SG.pick; if(SG.i.g!=="B") $("cFoot").value=$("sgIn").value.trim(); closeOv(); if(PD.items) drawPD(false); toast("Size "+SG.pick+" selected"); };
+$("sgUse").onclick=()=>{ PD.size=SG.pick; closeOv(); if(PD.items) drawPD(false); toast("Size "+SG.pick+" selected"); };
 
 // ---------- links: ?b=Brand opens that brand, ?i=REF opens that style ----------
 function brandParam(){ const b=new URLSearchParams(location.search).get("b"); if(!b||brandParam.done) return; const hit=ITEMS.find(i=>i.brand.toLowerCase()===b.toLowerCase()); if(!hit) return; brandParam.done=true;
