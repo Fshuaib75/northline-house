@@ -1,13 +1,20 @@
 {
  "note": "Styles whose photos don't load (blank) or couldn't be checked, since when, and which were sent to the review inbox (tools/photos/guard.py).",
  "blank": {
-  "CAP-771Y-BRN": "2026-12-14",
-  "605-BRN": "2026-12-14",
-  "CAP-8161280491582-36D4B9E2": "2026-12-14",
   "777Y-BLK": "2026-12-21",
   "CAP-180-CRM": "2026-12-21",
   "S622-BRN": "2026-12-21",
-  "DL54-BRN": "2026-12-21"
+  "DL54-BRN": "2026-12-21",
+  "ALDO-INDIEA-BLK": "2026-12-22",
+  "SLZ-SA22SE020-500": "2026-12-22",
+  "ALDO-EMALINE-ECR": "2026-12-22",
+  "ALDO-FEILLE-BLK": "2026-12-22",
+  "ALDO-HANNE-BLK": "2026-12-22",
+  "ALDO-MORGANE-BLK": "2026-12-22",
+  "ALDO-TARIK-BLK": "2026-12-22",
+  "ALDO-8600642453538-4C19D796": "2026-12-22",
+  "ALDO-BELLAVITA-WHT": "2026-12-22",
+  "ALDO-AUSTORAI-BLK": "2026-12-22"
  },
  "unchecked": {
   "DF-D8939AXWT34": "2026-10-25",
@@ -15,11 +22,13 @@
  },
  "reported": {
   "blank": [
-   "605-BRN",
-   "CAP-771Y-BRN",
-   "CAP-8161280491582-36D4B9E2"
+   "777Y-BLK",
+   "CAP-180-CRM",
+   "DL54-BRN",
+   "S622-BRN"
   ],
   "unchecked": [
+   "D103-BLK",
    "DF-D8939AXWT34"
   ]
  }
