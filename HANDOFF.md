@@ -2,7 +2,7 @@
 
 ## 2026-12-22: Codex, codex/short-order-form
 
-Did: [Ask for name and city before WhatsApp checkout](https://github.com/Fshuaib75/northline-house/compare/main...codex/short-order-form). Updated shop/index.html and tools/tests/test_short_order.mjs. Measurements stay on the corresponding cart line. Orders imports both formats. The agent form is unchanged.
+Did: [Ask for name and city before WhatsApp checkout](https://github.com/Fshuaib75/northline-house/pull/82). Updated shop/index.html and tools/tests/test_short_order.mjs. Measurements stay on the corresponding cart line. Orders imports both formats. The agent form is unchanged.
 Next: Owner reviews and publishes after the size change. Publish date pending. Record the live date here for view/<ref>, add/<ref> and order/sent comparisons.
 Watch out: Preserve the live NL-PHOTO-RULES block and all live data when publishing.
 
