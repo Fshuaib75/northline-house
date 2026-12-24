@@ -218,6 +218,23 @@ s.was{color:var(--muted);font-weight:400;text-decoration-thickness:1px;margin-ri
 .qty span{min-width:30px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
 .buy{position:sticky;bottom:0;background:var(--bg);padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;border-top:1px solid var(--line);margin-top:2px}
 .buyrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+@media (width < 900px){
+  .pdin{grid-template-columns:minmax(0,1fr)}
+  .pgt{aspect-ratio:auto;height:var(--gallery-height,40dvh);min-height:180px;max-height:125vw}
+  .pgt img{padding:14px}
+  .pdd{gap:12px;padding-top:12px;grid-template-columns:minmax(0,1fr) auto}
+  .pdd>*{grid-column:1/-1}
+  .pdd>:first-child{grid-column:1;overflow-wrap:anywhere}
+  .pdd h2{font-size:25px}
+  .pdd #pdPrice{grid-column:2;align-self:end;font-size:17px}
+  .pdd>:first-child,#pdPrice,#pdColours,#pdSizes,.pdd>.qty{order:-1}
+  .sw{width:clamp(44px,14vw,60px);aspect-ratio:1}
+  #pdSz{grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:6px}
+  #pdSz:has(.sz[data-s*="-"]),#pdSz:has(.sz[aria-label*="-"]){grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+  .pdd>.qty{justify-self:start}
+  .buyrow{grid-template-columns:1fr}
+  .pdd>.note{margin:0}
+}
 .perr{color:var(--err);font-size:13px}
 .facts{display:grid;gap:12px;padding:4px 0 6px;margin:0;list-style:none}
 .facts li{display:flex;gap:12px;font-size:13.5px;color:var(--ink-2)}
@@ -1168,6 +1185,40 @@ drawFb();
 
 // ---------- product sheet ----------
 const PD={items:null,i:null,size:null,qty:1};
+const phoneSheet=matchMedia("(width < 900px)");
+const sheet=$("pd").querySelector(".pdin"), buy=sheet.querySelector(".buy");
+function fitGallery(){
+  if(!phoneSheet.matches || !sheet.clientHeight) return;
+  // Reserve the actual wrapped title, swatches, sizes and safe-area bar.
+  const end=!$("pdSizes").hidden ? $("pdSz") : !$("pdColours").hidden ? $("pdColours") : $("pdPrice");
+  const details=end.getBoundingClientRect().bottom-$("pgt").getBoundingClientRect().bottom;
+  $("pgt").style.setProperty("--gallery-height",Math.floor(sheet.clientHeight-details-buy.offsetHeight-12)+"px");
+}
+function placeQuantity(){
+  const qty=$("qN").parentElement;
+  if(phoneSheet.matches) $("pdSizes").after(qty);
+  else $("pdAdd").before(qty);
+  fitGallery();
+}
+phoneSheet.addEventListener("change",placeQuantity);
+placeQuantity();
+const fitObserver=new ResizeObserver(fitGallery);
+[sheet,buy,$("pdName").parentElement,$("pdPrice"),$("pdColours"),$("pdSz")].forEach(el=>fitObserver.observe(el));
+
+function purchaseLabel(i,size,qty,phone){
+  if(soldOut(i)) return "Sold out";
+  if(needsConfirmation(i)) return "Confirm availability";
+  if(!phone) return "Add to bag";
+  const total=N(i.price*qty);
+  if(oneSize(i)) return "Add to bag · "+total;
+  return size ? `Add size ${size} · ${total}` : "Choose your size";
+}
+function updatePurchase(){
+  if(!PD.i) return;
+  $("pdAdd").disabled=soldOut(PD.i);
+  $("pdAdd").textContent=purchaseLabel(PD.i,PD.size,PD.qty,phoneSheet.matches);
+}
+phoneSheet.addEventListener("change",updatePurchase);
 function openPD(ref, noPush){ const g=BYREF.get(ref); if(!g) return; const i=g.items.find(x=>x.ref===ref)||g.items[0];
   PD.items=g.items; PD.i=i; PD.size=(S.size&&sizesOf(i).includes(S.size)&&inStock(i,S.size))?S.size:null; PD.qty=1; drawPD(true);
   openOv("pd", urlFor({i:i.ref}), noPush);
@@ -1181,7 +1232,7 @@ function drawPD(newGallery){
   $("pdColour").textContent=i.colour||""; $("pdColours").hidden=PD.items.length<2&&!i.colour;
   $("pdSw").innerHTML=PD.items.length>1?PD.items.map(x=>`<button class="sw" data-ref="${esc(x.ref)}" aria-pressed="${x===i}" aria-label="${esc(x.colour||x.ref)}" title="${esc(x.colour||"")}">${x.img?imgTag(photoChain(x.img, x.imgs||[], x.full), 'alt="" loading="lazy"'):""}</button>`).join(""):"";
   if(PD.size&&(!sz.includes(PD.size)||!inStock(i,PD.size))) PD.size=null; if(one) PD.size="One size";
-  const gone=soldOut(i); $("pdAdd").disabled=gone; $("pdAdd").textContent=gone?"Sold out":needsConfirmation(i)?"Confirm availability":"Add to bag";
+  const gone=soldOut(i); updatePurchase();
   $("pdSizes").hidden=one; $("pdSG").hidden=i.g==="BG"||i.g==="CL"||i.g==="AC";
   $("pdSz").innerHTML=one?"":sz.map(s=>inStock(i,s)?`<button class="sz" data-s="${esc(s)}" aria-pressed="${PD.size===s}">${esc(s)}</button>`:`<button class="sz" disabled aria-label="${esc(s)}, sold out" title="Sold out">${esc(s)}</button>`).join("");
   $("pdFew").hidden=!fewSizes(i); $("qN").textContent=PD.qty; $("pdErr").hidden=true;
@@ -1201,8 +1252,8 @@ $("pgt").addEventListener("click",e=>{ if(e.target.tagName!=="IMG") return; cons
 $("pdSw").addEventListener("click",e=>{ const b=e.target.closest(".sw"); if(!b) return; const x=PD.items.find(y=>y.ref===b.dataset.ref); if(!x||x===PD.i) return; PD.i=x; drawPD(true);
   try{ history.replaceState(history.state,"",urlFor({i:x.ref})); }catch(e){} });
 $("pdSz").addEventListener("click",e=>{ const b=e.target.closest(".sz"); if(!b) return; PD.size=b.dataset.s; drawPD(false); });
-$("qMinus").onclick=()=>{ PD.qty=Math.max(1,PD.qty-1); $("qN").textContent=PD.qty; };
-$("qPlus").onclick=()=>{ PD.qty=Math.min(20,PD.qty+1); $("qN").textContent=PD.qty; };
+$("qMinus").onclick=()=>{ PD.qty=Math.max(1,PD.qty-1); $("qN").textContent=PD.qty; updatePurchase(); };
+$("qPlus").onclick=()=>{ PD.qty=Math.min(20,PD.qty+1); $("qN").textContent=PD.qty; updatePurchase(); };
 $("pdSG").onclick=()=>{ openSG(PD.i); track("sizeguide/"+PD.i.ref, PD.i.model); };
 $("pdNotify").addEventListener("click",()=>track("notify/"+PD.i.ref, PD.i.brand+" "+PD.i.model+" · "+(PD.i.colour||"")+(S.size?" · "+S.size:"")));
 $("pdAdd").onclick=()=>{ const i=PD.i; if(soldOut(i)) return;
