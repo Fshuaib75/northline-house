@@ -2,6 +2,14 @@
 
 Newest entry first. Rules and format are in `AGENTS.md`.
 
+## 2026-12-24: Codex, codex/size-above-button — phone QA evidence
+
+Did: verified existing [PR #81](https://github.com/Fshuaib75/northline-house/pull/81) is open against current main (3eaaf7c), without modifying its shop code. Re-ran `node --test tools/tests/*.mjs`: 149/149 pass. Captured actual Chromium product-sheet screenshots in `tools/tests/screenshots/size-above-button/` using the local PR code, read-only public shop catalogue/stock/prices (SIV-BOSTON-KHK-M, ₦44,000, stock checked 21 Dec), and cached supplier photos/fonts. At zero scroll the last size edge / sticky bar top were 734.1 / 767px (390×844), 577.5 / 590px (375×667), 550.4 / 563px (360×640). Verified no horizontal overflow, choose-size error and scroll, size 42/quantity price labels, and add-to-bag locally; analytics/third-party requests blocked. One-size, sold-out, stale, baby sizes and long-name/10-colour fixtures passed at 360×640; the latter had a 195px gallery and the full size row visible. Desktop geometry and the action matched main at 1366×768.
+
+Next: Owner reviews PR #81 first. No merge or deployment; PR 2 was not changed. Publish date remains pending.
+
+Watch out: when the owner publishes, preserve live NL-PHOTO-RULES and live data. These screenshots are local Chromium emulation, not physical iPhone testing or current-stock guarantees. Only QA screenshots and this handoff were added in this session.
+
 ## 2026-12-22: Codex, codex/size-above-button
 
 Did: [Keep size choices above the phone purchase button](https://github.com/Fshuaib75/northline-house/pull/81). Updated shop/index.html and tools/tests/test_size_button.mjs. Phone gallery reserves space for wrapped details, sizes and the sticky action. Desktop keeps the quantity control in the bar.
